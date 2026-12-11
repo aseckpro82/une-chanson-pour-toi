@@ -28,7 +28,9 @@ export default function ChristmasBanner() {
       : "🎄 Noël : il est encore temps en express — commandez avant le 21 décembre pour offrir votre chanson le 24";
 
   return (
-    <div className="bg-gradient-to-r from-emerald-700 via-emerald-800 to-red-800 text-white text-center px-4 py-2.5 text-sm font-medium">
+    // mt-2 / sm:mt-6 : dégage le bandeau de l'en-tête fixe (nav top-2/top-4,
+    // h-16/h-20) qui masquait son haut sur les écrans ≥ sm.
+    <div className="mt-2 sm:mt-6 bg-gradient-to-r from-emerald-700 via-emerald-800 to-red-800 text-white text-center px-4 py-2.5 text-sm font-medium">
       <Link to={commanderUrl("noel", location.search)} className="hover:underline">
         {text} →
       </Link>
