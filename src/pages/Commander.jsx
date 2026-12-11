@@ -24,6 +24,8 @@ import OptionsGrid from "../components/order/OptionsGrid";
 import PromoCodeField from "../components/order/PromoCodeField";
 import { CreditCard, Lock } from "lucide-react";
 import { trackViewContent, trackInitiateCheckout } from "@/components/FacebookPixel";
+import { getOccasion } from "@/lib/occasions";
+import { captureUtms, readUtms } from "@/lib/utm";
 
 const musicalStyles = [
   "Pop", "RnB / Soul", "Acoustique", "Piano-voix", "Rap / Hip-hop",
@@ -32,9 +34,10 @@ const musicalStyles = [
 ];
 
 const occasions = [
-  "Anniversaire", "Mariage", "Demande en mariage",
-  "Naissance", "Fête des mères", "Fête des pères", "Hommage à un proche",
-  "Remerciement", "Déclaration d'amour", "Autre"
+  "Noël", "Anniversaire", "Mariage", "Demande en mariage",
+  "Naissance", "Saint-Valentin", "Fête des mères", "Fête des pères",
+  "Hommage à un proche", "Déclaration d'amour", "Grands-parents",
+  "EVJF", "Retraite", "Remerciement", "Autre"
 ];
 
 const relations = [
@@ -92,8 +95,20 @@ export default function Commander() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
     
+    // Paramètres de campagne (UTM) : conservés jusqu'à la commande
+    captureUtms();
+
     // Détection du code promo dans l'URL (validé côté serveur)
     const urlParams = new URLSearchParams(window.location.search);
+
+    // Occasion présélectionnée depuis une page occasion (?occasion=noel)
+    const occasionParam = urlParams.get('occasion');
+    if (occasionParam) {
+      const matched = getOccasion(occasionParam.toLowerCase());
+      if (matched) {
+        setFormData(prev => ({ ...prev, occasion: matched.commanderValue }));
+      }
+    }
     const promoFromUrl = urlParams.get('promo');
     if (promoFromUrl) {
       base44.functions.invoke('validatePromoCode', { code: promoFromUrl })
@@ -168,7 +183,7 @@ export default function Commander() {
   // Calcul de la date de livraison (jours ouvrés)
   const calculateDeliveryDate = () => {
     const now = new Date();
-    // 48h (2 jours) si express, sinon 72h (3 jours)
+    // 2 jours ouvrés si express, sinon 3 jours ouvrés
     let daysToAdd = formData.express_delivery ? 2 : 3;
     let currentDate = new Date(now);
     
@@ -246,7 +261,9 @@ export default function Commander() {
         add_client_video: formData.add_client_video,
         add_album_cover: formData.add_album_cover,
         express_delivery: formData.express_delivery,
-        promo_code: appliedPromo?.code || null
+        promo_code: appliedPromo?.code || null,
+        // Attribution publicitaire : relire les ventes par publicité
+        ...readUtms()
         };
 
       const response = await base44.functions.invoke('createCheckoutSession', orderData);
@@ -292,7 +309,7 @@ export default function Commander() {
             <div className="flex items-center justify-center gap-3 mb-4">
               <span className="text-4xl md:text-5xl font-bold text-white">39€</span>
             </div>
-            <p className="text-white/90 text-sm mb-6">Livraison standard 72h • Option Express 48h (+4,99€)</p>
+            <p className="text-white/90 text-sm mb-6">Prête en 3 jours ouvrés • Express 2 jours ouvrés (+4,99 €) • 1 révision incluse</p>
 
             <Button 
               onClick={scrollToForm}
@@ -517,7 +534,10 @@ export default function Commander() {
                       <div className="w-10 h-10 rounded-full bg-violet-50 flex items-center justify-center">
                         <Mail className="w-5 h-5 text-violet-600" />
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900">Où envoyer votre chanson ?</h3>
+                      <div>
+                        <h3 className="text-xl font-bold text-gray-900">Vos coordonnées</h3>
+                        <p className="text-sm text-gray-500 mt-1">Vous suivrez la création dans votre espace ; dès qu'elle est prête, nous vous enverrons par email le lien pour l'écouter, la télécharger et la partager.</p>
+                      </div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -587,7 +607,7 @@ export default function Commander() {
                       <div className="flex-1 pointer-events-none">
                         <div className="flex justify-between items-center mb-1">
                           <span className="text-base font-bold text-gray-900">
-                            Livraison Express 48h ⚡️
+                            Livraison express — 2 jours ouvrés ⚡️
                           </span>
                           <span className="text-sm font-bold text-rose-600">+4,99€</span>
                         </div>
@@ -652,7 +672,7 @@ export default function Commander() {
                       </div>
                       <div className="flex items-center gap-1">
                         <Check className="w-4 h-4 text-green-600" />
-                        <span>Satisfait ou remboursé</span>
+                        <span>1 révision incluse</span>
                       </div>
                     </div>
 
@@ -671,6 +691,24 @@ export default function Commander() {
                         <span className="text-xs font-medium text-gray-600">SSL</span>
                       </div>
                     </div>
+
+                    {/* Barre fixe mobile : total, date de réception et paiement toujours visibles */}
+                    <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xl border-t border-rose-100 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+                      <div className="flex items-center gap-3">
+                        <div className="flex-1 min-w-0">
+                          <p className="text-base font-bold text-gray-900 leading-tight">{calculateTotal()} €</p>
+                          <p className="text-xs text-gray-500 truncate">Réception le {calculateDeliveryDate()}</p>
+                        </div>
+                        <Button
+                          type="submit"
+                          disabled={isSubmitting}
+                          className="flex-shrink-0 px-5 py-3 rounded-xl bg-gradient-to-r from-rose-500 to-purple-600 hover:from-rose-600 hover:to-purple-700 text-white font-bold shadow-lg"
+                        >
+                          {isSubmitting ? "Redirection..." : "Payer"}
+                        </Button>
+                      </div>
+                    </div>
+                    <div className="md:hidden h-16" />
 
                     {/* Date de livraison estimée */}
                     <div className="text-center mt-4 p-3 bg-rose-50 rounded-xl border border-rose-100">

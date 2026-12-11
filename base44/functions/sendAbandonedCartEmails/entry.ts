@@ -95,7 +95,7 @@ function getEmailTemplate(reminderNumber, order, checkoutUrl) {
 
                             <div style="background: #f3f4f6; border-radius: 12px; padding: 20px; margin-top: 25px;">
                                 <p style="margin: 0; color: #6b7280; font-size: 14px; text-align: center;">
-                                    🔒 Paiement 100% sécurisé • ⚡ Livraison 48h • 😊 Satisfait ou remboursé
+                                    🔒 Paiement 100% sécurisé • ⚡ Prête en 3 jours ouvrés (2 en express) • 🎵 1 révision incluse
                                 </p>
                             </div>
                         </td>
@@ -173,7 +173,7 @@ function getEmailTemplate(reminderNumber, order, checkoutUrl) {
                                     <li>Une chanson <strong>100% originale</strong> créée par des professionnels</li>
                                     <li>Paroles personnalisées avec <strong>votre histoire</strong></li>
                                     <li>Qualité studio professionnelle (MP3 + WAV)</li>
-                                    <li>Livraison en <strong>48h</strong> (ou 24h en express)</li>
+                                    <li>Prête en <strong>3 jours ouvrés</strong> (2 en express), avec suivi de création en ligne</li>
                                     <li><strong>Satisfait ou intégralement remboursé</strong></li>
                                 </ul>
                             </div>

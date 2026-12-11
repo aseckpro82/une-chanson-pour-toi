@@ -9,13 +9,15 @@ import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
 import { 
   Music, Heart, Sparkles, Star, ArrowRight, Check, Clock, Shield, 
-  Zap, MessageCircle, Mic2, Gift, Play, Mail, PartyPopper
+  Zap, MessageCircle, Mic2, Gift, Play, Mail
 } from "lucide-react";
 import SEO from "../components/SEO";
 import PlaylistPlayer from "../components/audio/PlaylistPlayer";
 import RatingStats from "../components/RatingStats";
 import HeroSection from "../components/home/HeroSection";
 import OptionsShowcase from "../components/home/OptionsShowcase";
+import TimelineShowcase from "../components/TimelineShowcase";
+import { OCCASIONS } from "@/lib/occasions";
 
 export default function Index() {
   const { data: songExamples = [] } = useQuery({
@@ -38,7 +40,7 @@ export default function Index() {
     <div className="min-h-screen bg-white">
       <SEO 
         title="Chanson personnalisée – Un cadeau unique et émouvant"
-        description="Créez une chanson personnalisée écrite à partir de votre histoire. Un cadeau inoubliable, livraison 48H à 72H."
+        description="Créez une chanson personnalisée écrite à partir de votre histoire. Un cadeau inoubliable, prête en 3 jours ouvrés (2 en express), à suivre en ligne puis à écouter, télécharger et partager."
         keywords="chanson personnalisée, cadeau émotion, chanson sur mesure, musique personnalisée, cadeau unique"
       />
 
@@ -67,7 +69,7 @@ export default function Index() {
               </h1>
               
               <p className="text-xl md:text-2xl text-gray-500 mb-8 leading-relaxed font-light max-w-xl mx-auto lg:mx-0">
-                Offrez une chanson personnalisée qui touche vraiment. Livraison standard sous 72h maximum, ou express 48h (+4,99€).
+                Offrez une chanson personnalisée qui touche vraiment. Prête en 3 jours ouvrés, 2 en express (+4,99 €), avec un suivi de création dans votre espace.
               </p>
 
               {/* Prix */}
@@ -87,6 +89,10 @@ export default function Index() {
                   <span className="text-gray-300">•</span>
                   <span className="font-medium text-green-600">Paiement unique</span>
                 </div>
+                <p className="text-sm text-gray-500 mt-2 max-w-md">
+                  39 € pour la chanson, 1 révision incluse. Options au choix (vidéo +19,99 €, lettre +4,99 €...),
+                  prix affichés avant paiement, aucune option cochée d'avance.
+                </p>
               </div>
 
               {/* CTA */}
@@ -113,7 +119,7 @@ export default function Index() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-blue-600" />
-                  <span>Livraison 72h (Express 48h)</span>
+                  <span>3 jours ouvrés (2 en express)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-purple-500" />
@@ -163,29 +169,23 @@ export default function Index() {
             <p className="text-lg text-gray-600">Il n'y a pas de petit moment pour dire je t'aime</p>
           </div>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {[
-              { title: "Dire merci", icon: Heart, text: "À ceux qui comptent." },
-              { title: "S’excuser", icon: MessageCircle, text: "Les mots qui réparent." },
-              { title: "Hommage", icon: Star, text: "Pour ne jamais oublier." },
-              { title: "Anniversaire", icon: PartyPopper, text: "Un cadeau inoubliable." },
-              { title: "Demande spéciale", icon: Sparkles, text: "Faites votre déclaration." },
-            ].map((occ, i) => (
-              <motion.div 
-                key={i}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {OCCASIONS.map((occ, i) => (
+              <motion.div
+                key={occ.slug}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
+                transition={{ delay: (i % 4) * 0.08 }}
                 viewport={{ once: true }}
               >
-                <Link to={createPageUrl("Commander")} onClick={() => window.scrollTo(0, 0)}>
-                  <Card className="h-full p-6 text-center hover:shadow-lg transition-all border-gray-100 hover:border-rose-200 group cursor-pointer">
+                <Link to={`/chanson-${occ.slug}`} onClick={() => window.scrollTo(0, 0)}>
+                  <Card className={`h-full p-5 md:p-6 text-center hover:shadow-lg transition-all group cursor-pointer ${occ.christmas ? "border-2 border-emerald-300 bg-gradient-to-br from-emerald-50 to-red-50" : "border-gray-100 hover:border-rose-200"}`}>
                     <div className="w-12 h-12 mx-auto bg-white rounded-full flex items-center justify-center shadow-sm mb-4 group-hover:scale-110 transition-transform">
-                      <occ.icon className="w-6 h-6 text-rose-500" />
+                      {occ.christmas ? <Gift className="w-6 h-6 text-emerald-600" /> : <Heart className="w-6 h-6 text-rose-500" />}
                     </div>
-                    <h3 className="font-bold text-gray-900 mb-2">{occ.title}</h3>
-                    <p className="text-sm text-gray-500 mb-4">{occ.text}</p>
-                    <span className="text-xs font-semibold text-rose-600 group-hover:underline">Créer la mienne →</span>
+                    <h3 className="font-bold text-gray-900 mb-2">{occ.label}</h3>
+                    {occ.christmas && <p className="text-xs font-semibold text-emerald-700 mb-2">Commandez avant le 18 décembre</p>}
+                    <span className={`text-xs font-semibold group-hover:underline ${occ.christmas ? "text-emerald-700" : "text-rose-600"}`}>Découvrir →</span>
                   </Card>
                 </Link>
               </motion.div>
@@ -252,8 +252,8 @@ export default function Index() {
               {
                 step: "3",
                 icon: Gift,
-                title: "Vous recevez sous 72h",
-                description: "Votre chanson arrive par email (option Express 48h disponible).",
+                title: "Vous suivez, puis vous offrez",
+                description: "Une timeline dans votre espace montre l'avancement ; dès qu'elle est prête (3 jours ouvrés, 2 en express), un email vous donne le lien pour l'écouter, la télécharger et la partager.",
                 color: "from-blue-400 to-cyan-500"
               }
             ].map((item, index) => (
@@ -282,6 +282,20 @@ export default function Index() {
               </Button>
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Suivi de création */}
+      <section className="py-16 md:py-24 px-4 bg-gradient-to-br from-gray-50 to-purple-50">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+            Suivez la création de votre chanson
+          </h2>
+          <p className="text-lg text-gray-600 mb-10 max-w-2xl mx-auto">
+            Vous voyez votre chanson avancer étape par étape dans votre espace,
+            puis vous l'écoutez, la téléchargez et la partagez dès qu'elle est prête.
+          </p>
+          <TimelineShowcase />
         </div>
       </section>
 

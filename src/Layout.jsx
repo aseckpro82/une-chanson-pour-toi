@@ -5,6 +5,8 @@ import { Music, Heart, ShoppingBag, MessageCircle, Menu, LogIn, LogOut, User, Ho
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import FacebookPixel from "@/components/FacebookPixel";
+import ChristmasBanner from "@/components/ChristmasBanner";
+import { captureUtms } from "@/lib/utm";
 import { Toaster } from "@/components/ui/sonner";
 import {
   Sheet,
@@ -38,7 +40,11 @@ export default function Layout({ children, currentPageName }) {
 
   React.useEffect(() => {
     checkAuth();
+    captureUtms();
   }, []);
+
+  // Bandeau Noël : accueil, page Noël et page de commande uniquement.
+  const showChristmasBanner = ["/", "/index", "/Accueil", "/chanson-noel", "/Commander"].includes(location.pathname);
 
   const checkAuth = async () => {
     try {
@@ -279,6 +285,7 @@ export default function Layout({ children, currentPageName }) {
 
       {/* Main Content */}
       <main className="min-h-screen pt-20 animated-gradient overflow-y-auto">
+        {showChristmasBanner && <ChristmasBanner />}
         {children}
       </main>
 
@@ -289,7 +296,7 @@ export default function Layout({ children, currentPageName }) {
             <div className="bg-gray-900/90 backdrop-blur-md text-white p-4 rounded-2xl shadow-2xl flex items-center justify-between border border-white/10 animate-in slide-in-from-bottom-20 duration-500">
               <div className="flex flex-col">
                 <span className="font-bold text-sm">Une chanson unique</span>
-                <span className="text-xs text-rose-300 font-medium">Livraison 72h • Express 48h</span>
+                <span className="text-xs text-rose-300 font-medium">Prête en 3 jours ouvrés • Express 2 jours</span>
               </div>
               <div className="bg-rose-600 px-4 py-2 rounded-xl font-bold text-sm shadow-lg shadow-rose-900/20">
                 Créer ma chanson
@@ -319,7 +326,7 @@ export default function Layout({ children, currentPageName }) {
               {
                 icon: Clock,
                 title: "Livraison Express",
-                desc: "Option 48h disponible"
+                desc: "2 jours ouvrés en express"
               },
               {
                 icon: Heart,
@@ -354,10 +361,37 @@ export default function Layout({ children, currentPageName }) {
                   <Mail className="w-5 h-5 text-gray-400 group-hover:text-rose-500 transition-colors" />
                   <span className="font-medium">contact@unechansonpourtoi.fr</span>
                 </a>
+                <a href="https://www.tiktok.com/@unechansonpourtoi_off" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-gray-600 hover:text-rose-600 transition-colors group p-3 rounded-2xl bg-gray-50 hover:bg-rose-50 w-fit">
+                  <Music className="w-5 h-5 text-gray-400 group-hover:text-rose-500 transition-colors" />
+                  <span className="font-medium">TikTok : @unechansonpourtoi_off</span>
+                </a>
               </div>
             </div>
 
             <div className="md:col-span-3">
+              <h4 className="font-bold text-gray-900 mb-6">Occasions</h4>
+              <ul className="space-y-4 mb-10">
+                {[
+                  { label: "Noël", url: "/chanson-noel" },
+                  { label: "Anniversaire", url: "/chanson-anniversaire" },
+                  { label: "Mariage", url: "/chanson-mariage" },
+                  { label: "Naissance", url: "/chanson-naissance" },
+                  { label: "Saint-Valentin", url: "/chanson-saint-valentin" },
+                  { label: "Fête des mères", url: "/chanson-fete-des-meres" },
+                  { label: "Fête des pères", url: "/chanson-fete-des-peres" },
+                  { label: "Hommage", url: "/chanson-hommage" },
+                ].map((link) => (
+                  <li key={link.url}>
+                    <Link
+                      to={link.url}
+                      onClick={() => window.scrollTo(0, 0)}
+                      className="text-gray-500 hover:text-rose-600 transition-colors font-medium flex items-center gap-2"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
               <h4 className="font-bold text-gray-900 mb-6">Navigation</h4>
               <ul className="space-y-4">
                 {[

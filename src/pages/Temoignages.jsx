@@ -21,8 +21,8 @@ import {
 const serviceTypeLabels = {
   chanson_seule: "Chanson seule",
   chanson_avec_video: "Avec vidéo",
-  chanson_avec_instrumental: "Avec instrumental",
-  chanson_premium: "Premium"
+  chanson_avec_instrumental: "Avec options",
+  chanson_premium: "Avec vidéo et options"
 };
 
 export default function Temoignages() {
@@ -120,8 +120,8 @@ export default function Temoignages() {
                 <SelectItem value="all">Tous les types</SelectItem>
                 <SelectItem value="chanson_seule">Chanson seule</SelectItem>
                 <SelectItem value="chanson_avec_video">Avec vidéo</SelectItem>
-                <SelectItem value="chanson_avec_instrumental">Avec instrumental</SelectItem>
-                <SelectItem value="chanson_premium">Premium</SelectItem>
+                <SelectItem value="chanson_avec_instrumental">Avec options</SelectItem>
+                <SelectItem value="chanson_premium">Avec vidéo et options</SelectItem>
               </SelectContent>
             </Select>
           </div>

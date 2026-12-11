@@ -5,8 +5,10 @@ import { queryClientInstance } from '@/lib/query-client'
 import VisualEditAgent from '@/lib/VisualEditAgent'
 import NavigationTracker from '@/lib/NavigationTracker'
 import { pagesConfig } from './pages.config'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
+import OccasionPage from './components/OccasionPage';
+import { OCCASIONS } from './lib/occasions';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 
@@ -60,6 +62,29 @@ const AuthenticatedApp = () => {
           }
         />
       ))}
+      {/* Pages occasion : vraies routes (les anciennes URLs .html redirigent) */}
+      {OCCASIONS.map((occasion) => (
+        <Route
+          key={occasion.slug}
+          path={`/chanson-${occasion.slug}`}
+          element={
+            <LayoutWrapper currentPageName={`chanson-${occasion.slug}`}>
+              <OccasionPage slug={occasion.slug} />
+            </LayoutWrapper>
+          }
+        />
+      ))}
+      {OCCASIONS.map((occasion) => (
+        <Route
+          key={`${occasion.slug}-html`}
+          path={`/chanson-${occasion.slug}.html`}
+          element={<Navigate to={`/chanson-${occasion.slug}`} replace />}
+        />
+      ))}
+      {/* Anciennes URLs courtes vers les pages légales */}
+      <Route path="/Confidentialite" element={<Navigate to="/PolitiqueConfidentialite" replace />} />
+      <Route path="/confidentialite" element={<Navigate to="/PolitiqueConfidentialite" replace />} />
+      <Route path="/commander" element={<Navigate to="/Commander" replace />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

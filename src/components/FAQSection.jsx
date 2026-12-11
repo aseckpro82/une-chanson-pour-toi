@@ -6,15 +6,15 @@ import { ChevronDown, ChevronUp, HelpCircle } from "lucide-react";
 const faqs = [
   {
     question: "Comment fonctionne le processus de création ?",
-    answer: "Après votre commande, nous créons votre chanson unique en fonction de votre histoire. Vous recevez votre chanson par email sous 72h maximum (jours ouvrés)."
+    answer: "Après votre commande, nous créons votre chanson unique en fonction de votre histoire. Vous suivez l'avancement sur une timeline dans votre espace ; dès qu'elle est prête, vous recevez un email avec le lien pour l'écouter, la télécharger et la partager."
   },
   {
     question: "Combien de temps prend la création ?",
-    answer: "Livraison standard en 72h ouvrées (hors week-end). Option Express 48h disponible pour +4,99€."
+    answer: "Votre chanson est prête en 3 jours ouvrés en standard, 2 jours ouvrés en express (+4,99 €). La date de réception calculée s'affiche avant le paiement."
   },
   {
     question: "Puis-je demander des modifications ?",
-    answer: "Nous mettons tout en œuvre pour votre satisfaction. Si besoin, contactez-nous pour trouver une solution ensemble."
+    answer: "Oui : 1 révision est incluse dans les 39 € pour ajuster la chanson après une première écoute, depuis votre espace. Toute erreur de notre part par rapport aux informations transmises est corrigée gratuitement."
   },
   {
     question: "La chanson sera-t-elle vraiment unique ?",
@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     question: "Quels formats de fichiers vais-je recevoir ?",
-    answer: "Vous recevez : MP3 haute qualité + les options choisies (paroles PDF, vidéo, version instrumentale)."
+    answer: "Vous écoutez et téléchargez votre chanson en MP3 haute qualité depuis votre espace, plus les options que vous avez choisies (paroles calligraphiées PDF, vidéo souvenir, QR code musical, lettre personnalisée...)."
   }
 ];
 

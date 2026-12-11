@@ -252,7 +252,37 @@
     },
     "revisions_max": {
       "type": "number",
-      "description": "Nombre max de r\u00e9visions autoris\u00e9es"
+      "default": 1,
+      "description": "Nombre max de r\u00e9visions autoris\u00e9es (1 r\u00e9vision incluse dans les 39 \u20ac)"
+    },
+    "utm_source": {
+      "type": "string",
+      "description": "Source de la campagne publicitaire (UTM) \u00e0 l'origine de la commande"
+    },
+    "utm_medium": {
+      "type": "string",
+      "description": "Support de la campagne publicitaire (UTM)"
+    },
+    "utm_campaign": {
+      "type": "string",
+      "description": "Campagne publicitaire (UTM)"
+    },
+    "utm_content": {
+      "type": "string",
+      "description": "Variante de publicit\u00e9 (UTM)"
+    },
+    "utm_term": {
+      "type": "string",
+      "description": "Terme de campagne (UTM)"
+    },
+    "landing_page": {
+      "type": "string",
+      "description": "Premi\u00e8re page visit\u00e9e lors de la session d'achat"
+    },
+    "purchase_event_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u00c9v\u00e9nement Purchase Meta (API Conversions) d\u00e9j\u00e0 envoy\u00e9 pour cette commande"
     },
     "notes": {
       "type": "string",

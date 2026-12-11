@@ -14,7 +14,7 @@ const PRICES = {
   express_delivery: 499,
 };
 
-// Date de livraison en jours ouvrés : 72h standard (3 jours), 48h express (2 jours)
+// Date de livraison en jours ouvrés : 3 jours en standard, 2 jours en express
 function calculateDeliveryDate(isExpress) {
   const daysToAdd = isExpress ? 2 : 3;
   const currentDate = new Date();
@@ -96,7 +96,7 @@ export default async function (req) {
       { flag: orderFields.add_qr_code, key: 'add_qr_code', name: '💬 QR Code Musical', description: 'QR code imprimable pour partager la chanson' },
       { flag: orderFields.add_client_video, key: 'add_client_video', name: '🎁 Carte Vidéo Personnalisée', description: 'Message vidéo diffusé avant la chanson' },
       { flag: orderFields.add_album_cover, key: 'add_album_cover', name: "🎨 Pochette d'Album Artistique", description: 'Artwork unique créé pour votre chanson' },
-      { flag: isExpress, key: 'express_delivery', name: '⚡️ Livraison Express 48h', description: 'Traitement prioritaire : réception en 2 jours ouvrés au lieu de 3' },
+      { flag: isExpress, key: 'express_delivery', name: '⚡️ Livraison express (2 jours ouvrés)', description: 'Traitement prioritaire : réception en 2 jours ouvrés au lieu de 3' },
     ];
 
     for (const option of options) {
@@ -134,10 +134,21 @@ export default async function (req) {
 
     const deliveryDate = calculateDeliveryDate(isExpress);
 
+    // Attribution publicitaire : seuls les champs UTM connus sont conservés
+    const utmFields = {};
+    for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'landing_page']) {
+      if (typeof orderFields[key] === 'string' && orderFields[key]) {
+        utmFields[key] = orderFields[key].slice(0, 200);
+      }
+      delete orderFields[key];
+    }
+
     // 3. Création de la commande avec le montant réellement facturé
     console.log('💾 Creating order in database...');
     const order = await base44.asServiceRole.entities.Order.create({
       ...orderFields,
+      ...utmFields,
+      revisions_max: 1, // 1 révision incluse dans les 39 €
       price: finalPrice,
       applied_promo_code: appliedPromoCode || undefined,
       discount_percent: discountPercent,
@@ -171,12 +182,13 @@ export default async function (req) {
       customer_email: orderFields.customer_email,
       submit_type: 'pay',
       payment_intent_data: {
-        description: '🎵 Chanson personnalisée - Livraison sous 72h (48h en express)',
+        description: '🎵 Chanson personnalisée - Prête en 3 jours ouvrés (2 en express)',
       },
       metadata: {
         orderId: order.id,
         customerEmail: orderFields.customer_email,
         promoCode: appliedPromoCode || '',
+        utmCampaign: utmFields.utm_campaign || '',
         isBlackFriday: isBlackFriday || false,
         trust_message: 'Paiement 100% sécurisé',
       },

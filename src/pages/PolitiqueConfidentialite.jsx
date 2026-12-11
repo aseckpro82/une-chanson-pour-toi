@@ -48,7 +48,7 @@ export default function PolitiqueConfidentialite() {
               </p>
               <ul className="list-disc pl-6 text-gray-700 mb-6 space-y-2">
                 <li><strong>Informations personnelles :</strong> Nom, prénom, adresse email, numéro de téléphone.</li>
-                <li><strong>Données de commande :</strong> Forfait choisi, informations pour la création de votre chanson 
+                <li><strong>Données de commande :</strong> Options choisies, informations pour la création de votre chanson
                 (objectif, émotions, style musical, histoire personnelle, prénom du destinataire, etc.).</li>
                 <li><strong>Données de paiement :</strong> Nous ne conservons pas vos informations de paiement. 
                 Les transactions sont sécurisées via Stripe.</li>
@@ -126,16 +126,24 @@ export default function PolitiqueConfidentialite() {
 
               <hr className="my-8 border-rose-100" />
 
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">8. Cookies</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">8. Cookies et mesure publicitaire (pixel Meta)</h2>
               <p className="text-gray-700 mb-4">
                 Nous utilisons des cookies pour :
               </p>
               <ul className="list-disc pl-6 text-gray-700 mb-6 space-y-2">
-                <li>Améliorer votre expérience sur notre site.</li>
+                <li>Améliorer votre expérience sur notre site (par exemple, conserver votre formulaire de commande en cours).</li>
                 <li>Collecter des données statistiques anonymes.</li>
+                <li>Mesurer l'efficacité de nos publicités via le <strong>pixel Meta</strong> (Facebook / Instagram).</li>
               </ul>
+              <p className="text-gray-700 mb-4">
+                Le pixel Meta dépose des cookies et transmet à Meta des événements de navigation et de commande
+                (pages consultées, début de commande, achat confirmé avec son montant) afin de mesurer nos campagnes
+                publicitaires et d'éviter de vous montrer des publicités déjà converties. Ces données sont traitées
+                par Meta conformément à sa propre politique de confidentialité, consultable sur facebook.com/privacy.
+              </p>
               <p className="text-gray-700 mb-6">
-                Vous pouvez gérer vos préférences de cookies dans les paramètres de votre navigateur.
+                Vous pouvez gérer vos préférences de cookies dans les paramètres de votre navigateur et régler vos
+                préférences publicitaires dans les paramètres de votre compte Facebook ou Instagram.
               </p>
 
               <hr className="my-8 border-rose-100" />
@@ -164,7 +172,7 @@ export default function PolitiqueConfidentialite() {
               </p>
 
               <p className="text-sm text-gray-500 mt-8">
-                Dernière mise à jour : Décembre 2025
+                Dernière mise à jour : Décembre 2026
               </p>
             </div>
           </Card>

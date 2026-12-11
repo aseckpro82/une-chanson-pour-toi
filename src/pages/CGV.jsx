@@ -47,10 +47,11 @@ export default function CGV() {
                 précision possible sur notre site.
               </p>
               <p className="text-gray-700 mb-6">
-                <strong>Une Chanson Pour Toi</strong> propose une prestation unique de création musicale personnalisée 
-                au tarif de 39 €, à laquelle le client peut librement ajouter des options payantes (paroles calligraphiées, 
-                montage vidéo, lettre personnalisée, QR code musical, pochette d'album, livraison express, etc.). 
-                Le prix de chaque option est affiché avant le paiement.
+                <strong>Une Chanson Pour Toi</strong> propose une prestation unique de création musicale personnalisée
+                au tarif de 39 €, incluant 1 révision (voir article 7). Le client peut librement y ajouter des options
+                payantes (paroles calligraphiées, vidéo souvenir, lettre personnalisée, QR code musical, carte vidéo
+                personnalisée, livraison express). Le prix de chaque option est affiché avant le paiement et aucune
+                option n'est cochée d'avance.
               </p>
 
               <hr className="my-8 border-rose-100" />
@@ -80,13 +81,17 @@ export default function CGV() {
 
               <h2 className="text-2xl font-bold text-gray-900 mb-4">5. Livraison</h2>
               <p className="text-gray-700 mb-4">
-                Les produits numériques (chansons personnalisées) sont livrés par voie électronique à l'adresse 
-                email indiquée par le client lors de la commande.
+                Les produits numériques (chansons personnalisées) sont mis à disposition dans l'espace client du site :
+                le client suit l'avancement de sa chanson sur une timeline, puis reçoit un email avec le lien vers sa
+                page chanson, où il peut l'écouter, la télécharger et la partager.
               </p>
               <ul className="list-disc pl-6 text-gray-700 mb-6 space-y-2">
-                <li><strong>Délai standard :</strong> 72 heures ouvrées maximum</li>
-                <li><strong>Livraison express :</strong> 48 heures ouvrées (option payante)</li>
+                <li><strong>Délai standard :</strong> 3 jours ouvrés</li>
+                <li><strong>Livraison express :</strong> 2 jours ouvrés (option payante)</li>
               </ul>
+              <p className="text-gray-700 mb-6">
+                La date de réception calculée selon ces délais est affichée avant le paiement.
+              </p>
               <p className="text-gray-700 mb-6">
                 <strong>Une Chanson Pour Toi</strong> ne saurait être tenue responsable des retards de livraison 
                 liés à des cas de force majeure. En cas de retard significatif, le client en sera informé par email.
@@ -104,22 +109,31 @@ export default function CGV() {
                 Cette exception s'applique pour les raisons suivantes :
               </p>
               <ul className="list-disc pl-6 text-gray-700 mb-6 space-y-2">
-                <li><strong>Produit immatériel et non récupérable :</strong> Une fois la chanson envoyée, il nous est 
+                <li><strong>Produit immatériel et non récupérable :</strong> Une fois la chanson envoyée, il nous est
                 impossible de vérifier si l'acheteur utilise ou conserve l'œuvre après un éventuel remboursement.</li>
-                <li><strong>Travail artistique et personnalisé :</strong> Chaque chanson est composée et finalisée 
+                <li><strong>Travail artistique et personnalisé :</strong> Chaque chanson est composée et finalisée
                 spécifiquement pour l'acheteur, représentant un investissement important en création musicale.</li>
-                <li><strong>Acceptation des conditions :</strong> En passant commande, le client reconnaît et accepte 
+                <li><strong>Acceptation des conditions :</strong> En passant commande, le client reconnaît et accepte
                 expressément que la prestation est immédiatement mise en œuvre.</li>
               </ul>
+              <p className="text-gray-700 mb-6">
+                <strong>Réclamation sous 14 jours :</strong> si la chanson livrée ne correspond pas aux informations
+                transmises par le client lors de la commande, celui-ci peut nous écrire sous 14 jours suivant la
+                livraison. Chaque demande est étudiée au cas par cas : une correction ou une révision est proposée en
+                priorité et, à titre exceptionnel, un remboursement partiel peut être accordé si le problème ne peut
+                pas être corrigé. Une annulation avant le lancement de la production peut également être étudiée au
+                cas par cas, sur demande immédiate.
+              </p>
 
               <hr className="my-8 border-rose-100" />
 
               <h2 className="text-2xl font-bold text-gray-900 mb-4">7. Révisions et Modifications</h2>
               <p className="text-gray-700 mb-4">
-                En cas d'erreur manifeste de notre part (ex : prénom incorrect malgré les informations fournies), 
-                nous procédons à une <strong>correction gratuite</strong>. Toute autre demande de modification 
-                est étudiée au cas par cas et n'est pas garantie, la prestation portant sur une création artistique 
-                réalisée d'après les informations transmises par le client.
+                <strong>1 révision est incluse</strong> dans le tarif de 39 € : après une première écoute, le client
+                peut demander un ajustement de sa chanson (texte ou audio) depuis son espace. En cas d'erreur
+                manifeste de notre part (ex : prénom incorrect malgré les informations fournies), nous procédons en
+                outre à une <strong>correction gratuite</strong>, sans décompter la révision incluse. Toute demande
+                au-delà est étudiée au cas par cas.
               </p>
 
               <hr className="my-8 border-rose-100" />
@@ -205,7 +219,7 @@ export default function CGV() {
               </p>
 
               <p className="text-sm text-gray-500 mt-8">
-                Dernière mise à jour : Août 2026
+                Dernière mise à jour : Décembre 2026
               </p>
             </div>
           </Card>

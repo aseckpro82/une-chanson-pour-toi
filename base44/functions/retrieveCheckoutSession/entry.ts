@@ -36,9 +36,14 @@ Deno.serve(async (req) => {
 
         console.log("✅ Stripe session retrieved");
 
+        // Identifiant de commande : c'est l'event_id Meta (déduplication)
+        const orderId = session.metadata?.orderId || null;
+        const eventId = orderId ? String(orderId) : `ucpt_purchase_main_${session_id}`;
+
         // Préparation de la réponse Stripe
         const stripeResponse = {
             session_id: session.id,
+            order_id: orderId,
             amount_total: session.amount_total,
             currency: session.currency,
             status: session.status,
@@ -48,8 +53,21 @@ Deno.serve(async (req) => {
 
         let capiResponse = { sent: false };
 
-        // Envoyer event CAPI si payé
-        if (session.payment_status === 'paid') {
+        // Garde anti-doublon côté serveur : un seul Purchase par commande,
+        // même si la page de confirmation est rechargée.
+        let orderRecord = null;
+        if (session.payment_status === 'paid' && orderId) {
+            try {
+                const found = await base44.asServiceRole.entities.Order.filter({ id: orderId });
+                orderRecord = found && found.length > 0 ? found[0] : null;
+            } catch (e) {
+                console.error('⚠️ [CAPI] Lecture commande impossible, envoi avec déduplication par event_id:', e.message);
+            }
+        }
+        const alreadySent = orderRecord?.purchase_event_sent === true;
+
+        // Envoyer event CAPI si payé (et pas déjà envoyé pour cette commande)
+        if (session.payment_status === 'paid' && !alreadySent) {
             try {
                 const pixelId = Deno.env.get('FACEBOOK_PIXEL_ID');
                 const accessToken = Deno.env.get('META_CAPI_ACCESS_TOKEN');
@@ -74,8 +92,7 @@ Deno.serve(async (req) => {
                             .join('');
                     }
 
-                    // Construction de l'event_id demandé
-                    const eventId = "ucpt_purchase_main_" + session_id;
+                    // event_id = identifiant de commande (voir plus haut)
 
                     const payload = {
                         data: [{
@@ -86,7 +103,10 @@ Deno.serve(async (req) => {
                             event_id: eventId,
                             custom_data: {
                                 currency: session.currency ? session.currency.toUpperCase() : "EUR",
-                                value: session.amount_total / 100
+                                value: session.amount_total / 100,
+                                content_ids: ["chanson-personnalisee"],
+                                content_type: "product",
+                                num_items: 1
                             },
                             user_data: userData
                         }]
@@ -115,8 +135,16 @@ Deno.serve(async (req) => {
                     if (metaResult.error) {
                         console.error('❌ [CAPI] Error:', metaResult.error);
                         capiResponse.error = metaResult.error;
-                    } else if (test_event_code) {
-                        console.log('✅ [CAPI] Sent successfully (TEST)');
+                    } else {
+                        if (test_event_code) console.log('✅ [CAPI] Sent successfully (TEST)');
+                        // Marquer la commande : aucun renvoi au rechargement
+                        if (orderId) {
+                            try {
+                                await base44.asServiceRole.entities.Order.update(orderId, { purchase_event_sent: true });
+                            } catch (e) {
+                                console.error('⚠️ [CAPI] Marquage purchase_event_sent impossible:', e.message);
+                            }
+                        }
                     }
                 } else {
                     capiResponse = { sent: false, error: "Missing Pixel ID or Access Token" };
@@ -125,6 +153,10 @@ Deno.serve(async (req) => {
                 console.error('Meta CAPI Exception:', capiError);
                 capiResponse = { sent: false, error: capiError.message };
             }
+        }
+
+        if (alreadySent) {
+            capiResponse = { sent: false, already_sent: true };
         }
 
         return Response.json({

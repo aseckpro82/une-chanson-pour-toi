@@ -17,8 +17,8 @@ const steps = [
   },
   {
     icon: Gift,
-    title: "3. Vous recevez sous 72h",
-    description: "Votre chanson arrive par email (option Express 48h disponible), prête à être offerte.",
+    title: "3. Vous suivez, puis vous offrez",
+    description: "Vous suivez la création sur une timeline dans votre espace ; dès qu'elle est prête (3 jours ouvrés, 2 en express), un email vous donne le lien pour l'écouter, la télécharger et la partager.",
     color: "from-blue-400 to-cyan-500"
   }
 ];

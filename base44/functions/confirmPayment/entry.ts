@@ -121,7 +121,7 @@ async function sendToN8n(order) {
     
     // Déterminer si express et le délai de livraison
     const isExpress = order.express_delivery || false;
-    const estimatedDelivery = isExpress ? '48 heures' : '72 heures';
+    const estimatedDelivery = isExpress ? '2 jours ouvrés' : '3 jours ouvrés';
     
     const payload = {
         event: 'order.confirmed',
@@ -462,7 +462,7 @@ ${optionsList.join('\n')}
         const productName = 'Chanson personnalisée';
         const orderDate = new Date(currentOrder.created_date);
         // Utiliser la date calculée à la commande (cohérence avec ce que le client a vu),
-        // sinon la recalculer : 48h express / 72h standard en jours ouvrés
+        // sinon la recalculer : 2 jours ouvrés en express / 3 en standard
         const deliveryDate = currentOrder.delivery_date
             ? new Date(currentOrder.delivery_date)
             : calculateDeliveryDate(orderDate, currentOrder.express_delivery ? 2 : 3);
@@ -673,8 +673,8 @@ ${optionsList.join('\n')}
                                                     <div style="width: 36px; height: 36px; background: #e5e7eb; border-radius: 50%; text-align: center; line-height: 36px; color: #6b7280; font-weight: bold; font-size: 14px;">3</div>
                                                 </td>
                                                 <td style="vertical-align: top; padding-left: 10px;">
-                                                    <p style="margin: 0; font-weight: 600; color: #374151; font-size: 15px;">Livraison</p>
-                                                    <p style="margin: 4px 0 0 0; color: #6b7280; font-size: 13px;">Vous recevez votre chanson par email</p>
+                                                    <p style="margin: 0; font-weight: 600; color: #374151; font-size: 15px;">Prête à écouter et partager</p>
+                                                    <p style="margin: 4px 0 0 0; color: #6b7280; font-size: 13px;">Suivez la création sur la timeline de votre espace ; dès qu'elle est prête, vous recevez un email avec le lien pour l'écouter, la télécharger et la partager</p>
                                                 </td>
                                             </tr>
                                         </table>
@@ -821,7 +821,7 @@ ${optionsList.join('\n')}
 💰 <b>Montant:</b> ${currentOrder.price}€
 
 🚀 <b>Options:</b>
-${currentOrder.add_calligraphy ? '✓ Calligraphie\n' : ''}${currentOrder.add_video ? '✓ Vidéo\n' : ''}${currentOrder.add_letter ? '✓ Lettre\n' : ''}${currentOrder.express_delivery ? '⚡ Express 48h\n' : ''}
+${currentOrder.add_calligraphy ? '✓ Calligraphie\n' : ''}${currentOrder.add_video ? '✓ Vidéo\n' : ''}${currentOrder.add_letter ? '✓ Lettre\n' : ''}${currentOrder.express_delivery ? '⚡ Express (2 jours ouvrés)\n' : ''}
 
 📅 <b>Livraison estimée:</b> ${deliveryDate.toLocaleDateString('fr-FR')}
 

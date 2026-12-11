@@ -113,13 +113,13 @@ export default function TestimonialForm({ orderId, onSuccess }) {
             required
           >
             <SelectTrigger className="mt-2 h-12 rounded-xl">
-              <SelectValue placeholder="Sélectionnez votre forfait" />
+              <SelectValue placeholder="Sélectionnez votre prestation" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="chanson_seule">Chanson seule</SelectItem>
               <SelectItem value="chanson_avec_video">Chanson avec vidéo</SelectItem>
-              <SelectItem value="chanson_avec_instrumental">Chanson avec instrumental</SelectItem>
-              <SelectItem value="chanson_premium">Forfait Premium</SelectItem>
+              <SelectItem value="chanson_avec_instrumental">Chanson avec options</SelectItem>
+              <SelectItem value="chanson_premium">Chanson avec vidéo et options</SelectItem>
             </SelectContent>
           </Select>
         </div>
