@@ -24,9 +24,9 @@ const questions = [
     id: 2,
     question: "Quelle émotion souhaitez-vous transmettre ?",
     options: [
-      { value: "love", label: "Amour & Romance", emoji: "❤️", weight: { romantic: 2, premium: 1 } },
+      { value: "love", label: "Amour & Romance", emoji: "❤️", weight: { romantic: 2 } },
       { value: "joy", label: "Joie & Célébration", emoji: "🎉", weight: { festive: 2 } },
-      { value: "gratitude", label: "Gratitude & Reconnaissance", emoji: "🙏", weight: { emotional: 2, premium: 1 } },
+      { value: "gratitude", label: "Gratitude & Reconnaissance", emoji: "🙏", weight: { emotional: 2 } },
       { value: "nostalgia", label: "Nostalgie & Souvenirs", emoji: "🌅", weight: { emotional: 2 } },
       { value: "comfort", label: "Réconfort & Tendresse", emoji: "🌟", weight: { emotional: 2 } }
     ]
@@ -35,35 +35,24 @@ const questions = [
     id: 3,
     question: "Quelle occasion ?",
     options: [
-      { value: "birthday", label: "Anniversaire", emoji: "🎂", weight: { standard: 1 } },
-      { value: "wedding", label: "Mariage", emoji: "💒", weight: { premium: 2 } },
-      { value: "proposal", label: "Demande en mariage", emoji: "💍", weight: { premium: 3 } },
-      { value: "valentine", label: "Saint-Valentin", emoji: "💝", weight: { romantic: 2, standard: 1 } },
+      { value: "birthday", label: "Anniversaire", emoji: "🎂", weight: { festive: 1 } },
+      { value: "wedding", label: "Mariage", emoji: "💒", weight: { romantic: 2 } },
+      { value: "proposal", label: "Demande en mariage", emoji: "💍", weight: { romantic: 3 } },
+      { value: "valentine", label: "Saint-Valentin", emoji: "💝", weight: { romantic: 2 } },
       { value: "birth", label: "Naissance", emoji: "🍼", weight: { family: 2 } },
-      { value: "tribute", label: "Hommage", emoji: "🌹", weight: { premium: 2, emotional: 2 } },
-      { value: "justbecause", label: "Juste pour faire plaisir", emoji: "✨", weight: { simple: 1 } }
+      { value: "tribute", label: "Hommage", emoji: "🌹", weight: { memorial: 2, emotional: 2 } },
+      { value: "justbecause", label: "Juste pour faire plaisir", emoji: "✨", weight: { festive: 1 } }
     ]
   }
 ];
 
+// Offre unique : les anciens forfaits Simple/Standard/Premium n'existent plus.
 const packageRecommendations = {
-  simple: {
-    name: "Simple",
-    price: 50,
-    description: "Parfait pour une attention personnalisée et économique",
-    features: ["Mise en musique professionnelle", "Format MP3", "Livraison 48-72h"]
-  },
-  standard: {
-    name: "Standard",
-    price: 90,
-    description: "Le choix idéal pour une chanson complète et mémorable",
-    features: ["Paroles rédigées par notre équipe", "Formats WAV + MP3", "2 révisions incluses"]
-  },
-  premium: {
-    name: "Premium",
-    price: 160,
-    description: "L'expérience ultime pour les moments exceptionnels",
-    features: ["Pré-écoute avant validation", "3 révisions", "Certificat personnalisé"]
+  chanson: {
+    name: "Chanson personnalisée",
+    price: 39,
+    description: "Notre offre unique : paroles sur mesure, composition, suivi de création dans votre espace, écoute, téléchargement et partage.",
+    features: ["Paroles écrites à partir de votre histoire", "Prête en 3 jours ouvrés (2 en express)", "1 révision incluse"]
   }
 };
 
@@ -93,7 +82,7 @@ export default function SongRecommendationQuiz() {
   };
 
   const calculateRecommendation = () => {
-    const weights = { simple: 0, standard: 0, premium: 0, romantic: 0, festive: 0, emotional: 0, family: 0, memorial: 0, friendship: 0 };
+    const weights = { romantic: 0, festive: 0, emotional: 0, family: 0, memorial: 0, friendship: 0 };
 
     Object.values(answers).forEach(answer => {
       if (answer.weight) {
@@ -103,11 +92,8 @@ export default function SongRecommendationQuiz() {
       }
     });
 
-    // Déterminer le forfait
-    const packageScores = { simple: weights.simple, standard: weights.standard, premium: weights.premium };
-    const recommendedPackage = Object.keys(packageScores).reduce((a, b) => 
-      packageScores[a] >= packageScores[b] ? a : b
-    );
+    // Offre unique : pas de forfait à déterminer.
+    const recommendedPackage = "chanson";
 
     // Déterminer le style
     const styleScores = { 
@@ -164,10 +150,10 @@ export default function SongRecommendationQuiz() {
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <Badge className="bg-gradient-to-r from-rose-500 to-purple-600 text-white mb-2">
-                    Forfait recommandé
+                    Notre recommandation
                   </Badge>
                   <h4 className="text-2xl font-bold text-gray-900">
-                    Forfait {packageInfo.name}
+                    {packageInfo.name}
                   </h4>
                   <p className="text-gray-600 text-sm mt-1">{packageInfo.description}</p>
                 </div>
@@ -205,7 +191,7 @@ export default function SongRecommendationQuiz() {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3">
-            <Link to={createPageUrl("Commander") + `?package=${recommendation.package}`} className="flex-1">
+            <Link to={createPageUrl("Commander")} className="flex-1">
               <Button className="w-full bg-gradient-to-r from-rose-500 to-purple-600 hover:from-rose-600 hover:to-purple-700 text-white py-6 text-lg rounded-2xl shadow-xl">
                 <Gift className="w-5 h-5 mr-2" />
                 Créer ma chanson maintenant

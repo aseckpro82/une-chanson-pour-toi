@@ -9,6 +9,8 @@ export default function PromoCodeField({ appliedPromo, customerEmail, onApply, o
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [isChecking, setIsChecking] = useState(false);
+  // Champ masqué derrière un lien discret pour ne pas détourner l'acheteur.
+  const [isOpen, setIsOpen] = useState(false);
 
   const handleApply = async () => {
     if (!code.trim()) return;
@@ -48,6 +50,20 @@ export default function PromoCodeField({ appliedPromo, customerEmail, onApply, o
             <X className="w-4 h-4" />
           </Button>
         </div>
+      </div>
+    );
+  }
+
+  if (!isOpen) {
+    return (
+      <div className="mb-4">
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          className="text-sm text-gray-500 underline underline-offset-4 hover:text-rose-600 transition-colors"
+        >
+          J'ai un code promo
+        </button>
       </div>
     );
   }

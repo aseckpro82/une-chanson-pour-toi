@@ -70,7 +70,7 @@ export default function APropos() {
                 Derrière Une Chanson Pour Toi, une équipe passionnée d'auteurs,
                 compositeurs et techniciens audio basée en France travaille avec
                 soin chaque commande. Nous combinons sensibilité artistique et
-                technologie de production professionnelle pour livrer en 48h à 72h
+                technologie de production professionnelle pour livrer en 3 jours ouvrés (2 en express)
                 des œuvres qui touchent le cœur. Une cinquantaine de clients nous ont
                 déjà fait confiance, avec une note moyenne de 4,9/5 étoiles sur
                 36 avis vérifiés. Notre

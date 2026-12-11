@@ -8,9 +8,22 @@ Deno.serve((req) => {
         { url: '/Temoignages', priority: '0.8', changefreq: 'daily' },
         { url: '/FAQ', priority: '0.7', changefreq: 'monthly' },
         { url: '/Contact', priority: '0.7', changefreq: 'monthly' },
+        { url: '/chanson-noel', priority: '0.9', changefreq: 'weekly' },
+        { url: '/chanson-anniversaire', priority: '0.8', changefreq: 'monthly' },
+        { url: '/chanson-mariage', priority: '0.8', changefreq: 'monthly' },
+        { url: '/chanson-naissance', priority: '0.7', changefreq: 'monthly' },
+        { url: '/chanson-saint-valentin', priority: '0.7', changefreq: 'monthly' },
+        { url: '/chanson-fete-des-meres', priority: '0.7', changefreq: 'monthly' },
+        { url: '/chanson-fete-des-peres', priority: '0.7', changefreq: 'monthly' },
+        { url: '/chanson-hommage', priority: '0.7', changefreq: 'monthly' },
+        { url: '/chanson-declaration-amour', priority: '0.7', changefreq: 'monthly' },
+        { url: '/chanson-grands-parents', priority: '0.6', changefreq: 'monthly' },
+        { url: '/chanson-evjf', priority: '0.6', changefreq: 'monthly' },
+        { url: '/chanson-retraite', priority: '0.6', changefreq: 'monthly' },
         { url: '/CGV', priority: '0.5', changefreq: 'yearly' },
         { url: '/MentionsLegales', priority: '0.5', changefreq: 'yearly' },
-        { url: '/PolitiqueConfidentialite', priority: '0.5', changefreq: 'yearly' }
+        { url: '/PolitiqueConfidentialite', priority: '0.5', changefreq: 'yearly' },
+        { url: '/PolitiqueRemboursement', priority: '0.5', changefreq: 'yearly' }
     ];
 
     const lastmod = new Date().toISOString().split('T')[0];

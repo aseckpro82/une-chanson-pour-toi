@@ -1,4 +1,9 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/chanson-:slug.html", "destination": "/chanson-:slug", "permanent": true },
+    { "source": "/Confidentialite", "destination": "/PolitiqueConfidentialite", "permanent": true },
+    { "source": "/confidentialite", "destination": "/PolitiqueConfidentialite", "permanent": true }
+  ]
 }

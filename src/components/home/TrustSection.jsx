@@ -19,13 +19,13 @@ const trustPoints = [
   {
     icon: Clock,
     title: "Livraison Rapide",
-    description: "Votre chanson livrée sous 72h maximum (option Express 48h disponible), sans compromis sur la qualité. Nos équipes travaillent avec passion pour respecter les délais.",
+    description: "Votre chanson prête en 3 jours ouvrés (2 en express), avec un suivi d'avancement dans votre espace. Nos équipes travaillent avec passion pour respecter les délais.",
     color: "from-blue-400 to-cyan-500"
   },
   {
     icon: Shield,
-    title: "Satisfaction Garantie",
-    description: "Révisions incluses dans tous nos forfaits pour que votre chanson soit exactement comme vous l'imaginez. Notre engagement : votre bonheur et votre émotion sont notre priorité absolue",
+    title: "1 Révision Incluse",
+    description: "Une révision est incluse dans les 39 € pour ajuster la chanson après une première écoute, et toute erreur de notre part est corrigée gratuitement. Notre engagement : votre bonheur et votre émotion sont notre priorité absolue",
     color: "from-green-400 to-emerald-500"
   },
   {
@@ -37,7 +37,7 @@ const trustPoints = [
   {
     icon: Sparkles,
     title: "Fichiers Haute Qualité",
-    description: "Audio enregistré et mixé en studio professionnel, livré en formats WAV et MP3 haute qualité + feuille de paroles joliment mise en page en PDF. Des souvenirs à conserver pour toujours",
+    description: "Écoute en ligne et téléchargement MP3 haute qualité depuis votre espace, à partager à vos proches. Des souvenirs à conserver pour toujours",
     color: "from-pink-400 to-rose-500"
   }
 ];

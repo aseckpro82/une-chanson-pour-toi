@@ -4,12 +4,12 @@ import { Music, Check, Sparkles } from "lucide-react";
 export default function ProductShowcase() {
   return (
     <div className="relative">
-      {/* Badge satisfait ou remboursé */}
+      {/* Badge révision incluse */}
       <div className="absolute -top-4 -right-4 md:top-0 md:right-0 z-10">
         <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-rose-500 to-purple-600 border-4 border-white shadow-xl flex flex-col items-center justify-center text-white transform rotate-12">
           <Check className="w-5 h-5 md:w-6 md:h-6 mb-0.5" />
           <span className="text-[8px] md:text-[10px] font-bold text-center leading-tight px-1">
-            SATISFAIT OU REMBOURSÉ
+            1 RÉVISION INCLUSE
           </span>
         </div>
       </div>

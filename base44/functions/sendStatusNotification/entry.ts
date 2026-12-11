@@ -292,7 +292,7 @@ function generateRevisionEmail(order, orderUrl) {
                                 <tr>
                                     <td style="padding: 25px; text-align: center;">
                                         <p style="color: #92400e; font-size: 14px; margin: 0 0 5px 0;">⏱️ Délai estimé</p>
-                                        <p style="color: #78350f; font-size: 24px; font-weight: 700; margin: 0;">48h ouvrées</p>
+                                        <p style="color: #78350f; font-size: 24px; font-weight: 700; margin: 0;">2 jours ouvrés</p>
                                     </td>
                                 </tr>
                             </table>

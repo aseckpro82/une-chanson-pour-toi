@@ -10,15 +10,15 @@ import { createPageUrl } from "@/utils";
 const faqs = [
   {
     question: "Comment fonctionne le processus de création ?",
-    answer: "Vous remplissez le formulaire de commande avec votre histoire, vos émotions et le style souhaité. Votre chanson unique est ensuite composée sur mesure à partir de vos réponses, puis vous la recevez par email."
+    answer: "Vous remplissez le formulaire de commande avec votre histoire, vos émotions et le style souhaité. Votre chanson unique est ensuite composée sur mesure : vous suivez l'avancement sur une timeline dans votre espace, puis vous recevez un email avec le lien pour l'écouter, la télécharger et la partager."
   },
   {
     question: "Combien de temps prend la création ?",
-    answer: "Livraison standard : 3 jours ouvrés (72h) maximum. Option Livraison Express à +4,99€ pour recevoir votre chanson sous 2 jours ouvrés (48h)."
+    answer: "Votre chanson est prête en 3 jours ouvrés en standard, 2 jours ouvrés en express (+4,99 €). La date de réception calculée s'affiche sur la page de commande, avant le paiement."
   },
   {
     question: "Puis-je demander des modifications ?",
-    answer: "Nous mettons tout en œuvre pour votre satisfaction. Si le résultat ne correspond pas à votre demande, contactez-nous : nous étudions chaque situation pour trouver une solution ensemble."
+    answer: "Oui : 1 révision est incluse dans les 39 €. Après une première écoute, vous pouvez demander un ajustement (texte ou audio) depuis votre espace. Et si nous commettons une erreur par rapport aux informations que vous nous avez transmises (un prénom mal orthographié, par exemple), la correction est gratuite."
   },
   {
     question: "Dans quelles langues puis-je avoir ma chanson ?",
@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     question: "Quels formats de fichiers vais-je recevoir ?",
-    answer: "Vous recevez votre chanson en MP3 haute qualité, ainsi que les options que vous avez choisies (paroles calligraphiées en PDF, vidéo souvenir, QR code musical, pochette d'album...)."
+    answer: "Vous écoutez et téléchargez votre chanson en MP3 haute qualité depuis votre espace, ainsi que les options que vous avez choisies (paroles calligraphiées en PDF, vidéo souvenir, QR code musical, carte vidéo, lettre personnalisée...)."
   },
   {
     question: "Puis-je fournir mes propres paroles ?",
@@ -38,7 +38,7 @@ const faqs = [
   },
   {
     question: "Que faire si je ne suis pas satisfait ?",
-    answer: "Écrivez-nous en expliquant ce qui ne vous convient pas. Chaque demande est étudiée au cas par cas et nous cherchons toujours une solution avec vous."
+    answer: "Commencez par la révision incluse : elle sert exactement à ajuster ce qui ne vous convient pas. S'agissant d'un produit personnalisé, il n'y a pas de droit de rétractation une fois la production lancée. Si la chanson livrée ne correspond pas aux informations que vous nous avez transmises, écrivez-nous sous 14 jours : nous étudions chaque demande au cas par cas, avec une correction en priorité et, à titre exceptionnel, un remboursement partiel si le problème ne peut pas être corrigé."
   },
   {
     question: "Comment puis-je utiliser ma chanson ?",

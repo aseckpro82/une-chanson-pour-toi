@@ -77,9 +77,10 @@ export default function PolitiqueRemboursement() {
 
               <h2 className="text-2xl font-bold text-gray-900 mb-4">3. Options et Services Complémentaires</h2>
               <p className="text-gray-700 mb-6">
-                Les options ajoutées à votre commande (paroles calligraphiées, montage vidéo, version instrumentale, 
-                livraison express) suivent les mêmes règles que la chanson principale : une fois la production 
-                entamée, aucun remboursement n'est possible.
+                Les options ajoutées à votre commande (paroles calligraphiées, vidéo souvenir, QR code musical,
+                carte vidéo personnalisée, lettre personnalisée, livraison express) suivent les mêmes règles que la
+                chanson principale : une fois la production entamée, aucun remboursement n'est possible, hors le cas
+                de réclamation décrit ci-dessous.
               </p>
 
               <hr className="my-8 border-rose-100" />
@@ -90,8 +91,8 @@ export default function PolitiqueRemboursement() {
                 engageons à :
               </p>
               <ul className="list-disc pl-6 text-gray-700 mb-6 space-y-2">
-                <li>Proposer des <strong>révisions incluses</strong> selon le forfait choisi pour ajuster la chanson.</li>
-                <li>Corriger gratuitement toute erreur de notre part.</li>
+                <li>Proposer <strong>1 révision incluse</strong> dans les 39 € pour ajuster la chanson après une première écoute.</li>
+                <li>Corriger gratuitement toute erreur de notre part par rapport aux informations transmises.</li>
                 <li>Écouter vos retours pour améliorer constamment nos créations.</li>
               </ul>
 
@@ -108,9 +109,11 @@ export default function PolitiqueRemboursement() {
 
               <h2 className="text-2xl font-bold text-gray-900 mb-4">6. Réclamations</h2>
               <p className="text-gray-700 mb-6">
-                Si vous n'êtes pas satisfait de votre chanson, contactez-nous à 
-                <strong> contact@unechansonpourtoi.fr</strong> dans les 30 jours suivant la livraison. 
-                Nous ferons tout notre possible pour trouver une solution adaptée (révision, modification).
+                Si la chanson livrée ne correspond pas aux informations que vous nous avez transmises, contactez-nous à
+                <strong> contact@unechansonpourtoi.fr</strong> sous <strong>14 jours</strong> suivant la livraison.
+                Chaque demande est étudiée au cas par cas : une correction ou la révision incluse est proposée en
+                priorité et, à titre exceptionnel, un remboursement partiel peut être accordé si le problème ne peut
+                pas être corrigé.
               </p>
 
               <hr className="my-8 border-rose-100" />
@@ -130,7 +133,7 @@ export default function PolitiqueRemboursement() {
               </div>
 
               <p className="text-sm text-gray-500 mt-8">
-                Dernière mise à jour : Décembre 2025
+                Dernière mise à jour : Décembre 2026
               </p>
             </div>
           </Card>
