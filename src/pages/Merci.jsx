@@ -30,16 +30,16 @@ export default function Merci() {
         // Nettoyer le formulaire de commande maintenant que la commande est confirmée
         localStorage.removeItem('commander_form_data');
 
-        // Génération d'un Event ID unique et stable pour déduplication Pixel/CAPI
-        const eventId = `ucpt_purchase_main_${sessionId}`;
+        // L'event_id définitif est l'identifiant de commande, renvoyé par le
+        // serveur avec la session Stripe (déduplication Pixel/CAPI).
 
         // Vérification localStorage pour ne pas re-tracker au refresh (Pixel uniquement)
         const isTracked = localStorage.getItem(`purchase_sent_${sessionId}`);
         
-        // 1. Appel Backend : Récupère session + Déclenche CAPI (Server-Side) Toujours
+        // 1. Appel Backend : récupère la session Stripe et déclenche l'API
+        // Conversions (une seule fois par commande, garde côté serveur).
         const sessionRes = await base44.functions.invoke("retrieveCheckoutSession", {
           session_id: sessionId,
-          event_id: eventId,
           test_event_code: testEventCode,
           source_url: window.location.href
         });
@@ -61,16 +61,21 @@ export default function Merci() {
         if (sessionData && (sessionData.payment_status === "paid" || sessionData.status === "complete")) {
           setPaymentVerified(true);
 
-          // 2. Tracking Pixel Navigateur (Client-Side)
-          if (!isTracked) {
+          // 2. Tracking Pixel Navigateur (Client-Side) — uniquement après
+          // paiement confirmé, une seule fois par commande même après
+          // rechargement de la page (garde locale + event_id = ID commande).
+          const orderId = sessionData.order_id || sessionId;
+          const eventId = String(orderId);
+          const alreadyTracked = isTracked || localStorage.getItem(`purchase_sent_${orderId}`);
+          if (!alreadyTracked) {
             const value = sessionData.amount_total / 100;
             const currency = sessionData.currency ? sessionData.currency.toUpperCase() : "EUR";
 
             if (testEventCode) console.log(`✅ [Merci] Tracking Pixel Purchase: ${value} ${currency} | EventID: ${eventId}`);
-            
-            // trackPurchase supporte eventId en 3ème argument
+
             trackPurchase(value, currency, eventId);
 
+            localStorage.setItem(`purchase_sent_${orderId}`, 'true');
             localStorage.setItem(`purchase_sent_${sessionId}`, 'true');
           }
 
@@ -130,14 +135,14 @@ export default function Merci() {
                 <div className="w-6 h-6 rounded-full bg-purple-200 text-purple-700 flex items-center justify-center flex-shrink-0 text-sm font-bold">2</div>
                 <div>
                   <p className="font-medium text-purple-900">Création en cours</p>
-                  <p className="text-sm text-purple-700">Nos artistes vont commencer à composer votre chanson personnalisée.</p>
+                  <p className="text-sm text-purple-700">Suivez l'avancement de votre chanson sur la timeline de votre espace, étape par étape.</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <div className="w-6 h-6 rounded-full bg-purple-200 text-purple-700 flex items-center justify-center flex-shrink-0 text-sm font-bold">3</div>
                 <div>
-                  <p className="font-medium text-purple-900">Livraison</p>
-                  <p className="text-sm text-purple-700">Vous recevrez votre chanson par email sous 72h maximum (48h si option express).</p>
+                  <p className="font-medium text-purple-900">Prête à écouter et partager</p>
+                  <p className="text-sm text-purple-700">Votre chanson sera prête en 3 jours ouvrés (2 en express). Vous recevrez alors un email avec le lien pour l'écouter, la télécharger et la partager.</p>
                 </div>
               </div>
             </div>
