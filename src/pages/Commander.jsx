@@ -222,7 +222,7 @@ export default function Commander() {
       return;
     }
     
-    if (!formData.occasion || !formData.story_details || 
+    if (!formData.occasion || 
         !formData.musical_style || !formData.customer_name || !formData.customer_email) {
       alert('Veuillez remplir tous les champs obligatoires.');
       return;
@@ -424,7 +424,7 @@ export default function Commander() {
 
                     <div>
                       <div className="flex justify-between items-center mb-2">
-                        <Label className="text-base font-medium text-gray-700 block">Votre histoire *</Label>
+                        <Label className="text-base font-medium text-gray-700 block">Votre histoire (optionnel)</Label>
                         <span className="text-xs text-rose-600 bg-rose-50 px-2 py-1 rounded-full font-medium">Le plus important ❤️</span>
                       </div>
 
@@ -442,19 +442,14 @@ export default function Commander() {
                       </div>
 
                       <Textarea
-                        placeholder="C'est ici que la magie opère ! Racontez-nous :
-                    - Comment vous êtes-vous rencontrés ?
-                    - Vos meilleurs souvenirs ?
-                    - Ce que vous aimez le plus chez cette personne ?
-                    - Le message que vous voulez lui faire passer ?"
+                        placeholder="En 2-3 phrases : comment vous êtes-vous rencontrés, un souvenir, ce que vous aimez chez cette personne."
                         value={formData.story_details}
                         onChange={(e) => handleChange('story_details', e.target.value)}
-                        className="min-h-48 rounded-2xl bg-white border-2 border-gray-100 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10 text-base p-5 transition-all resize-y shadow-sm"
-                        required
+                        className="min-h-24 rounded-2xl bg-white border-2 border-gray-100 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10 text-base p-5 transition-all resize-y shadow-sm"
                       />
                       <p className="text-sm text-gray-400 mt-2 flex items-center gap-1">
                         <Sparkles className="w-3 h-3 text-yellow-500" />
-                        Plus vous donnez de détails, plus l'émotion sera forte.
+                        Quelques phrases suffisent — même une seule.
                       </p>
                     </div>
 
